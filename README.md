@@ -5,17 +5,57 @@ cleaning raw files, through designing and loading a relational database on
 **Azure SQL Database**, to validating the data and answering real business requests
 with **T-SQL**.
 
-I manage the alumni database (44,000+ records) in the Office of Advancement and turn
-**data requests from departments across LUMS into accurate, verified lists every day**:
-American Business Forum (ABF)–LUMS events, international delegations (Japan, France, and
-others), the New York, UK and Canada reunions, the LUMS at 40 Gala in New York, the
-smart card and the alumni portal. This repository uses a
-practice set of **22,794 records**.
+## What I do
 
-> **No personal data is stored in this repository.** It holds SQL code, table
-> structure and documentation only.
+As Associate, Alumni Relations at the LUMS Office of Advancement, I handle the team's data work. In this role I:
 
-## Workflow
+- **Take data requests from departments across LUMS.** These come from Alumni Relations and
+  Development, the Vice Chancellor's Office, the planning office (QS Rankings submissions),
+  the academic schools, Communications and IST. Typical requests are event and reunion lists,
+  delegation briefings, sponsorship targets, award and ranking data, and checking facts
+  before something is printed.
+- **Write SQL queries (T-SQL on Azure SQL Database)** against the alumni database (44,000+
+  records) to answer each question. Before anything is delivered I check that totals
+  reconcile, explain every exclusion and flag records I am not sure of.
+- **Answer the business question, not just send a list.** Each answer comes with a short
+  summary in plain words, my definitions and the limits of the data.
+- **Present findings to senior management**, including the Head of Alumni Relations, the
+  Director of Advancement and the Vice Chancellor's Office. Examples: country analytics for
+  the US and Canada, summary figures for an ambassador's visit to the VC, Homecoming sponsor
+  targets and an alumni portal requirements document for IST. See
+  [how I present findings](docs/presenting_to_management.md).
+
+Between July and November 2026 I sent about **590 work emails in 88 working days**. Most of
+them answered data requests or alumni service questions. This repository shows that work as
+SQL on a practice set of **22,794 records**.
+
+## Request-to-answer workflow
+
+```mermaid
+flowchart LR
+    R["Request from a<br/>department"] --> Q["Clarify the question<br/>and agree definitions"]
+    Q --> S["Write SQL<br/>(Azure SQL, T-SQL)"]
+    S --> V["Validate<br/>reconcile totals,<br/>log exclusions"]
+    V --> P["Present<br/>summary + file to<br/>senior management"]
+    P --> F["Follow-up questions<br/>and updates"]
+```
+
+## Data confidentiality
+
+The alumni database holds personal data, so this repository is built to share **code and
+method only**:
+
+- **No personal data is stored here**: no names, emails, phone numbers, national ID (CNIC)
+  numbers, addresses or real roll numbers. Example values are clearly fake placeholders.
+- Data files (`.xlsx`, `.csv`, backups) are blocked by [`.gitignore`](.gitignore).
+- The results in this README are **totals only**, never details about a single person.
+- The service-request tables in `07_service_operations/` are filled with **synthetic** data.
+- In daily work I share the minimum data needed and use a masked reporting view
+  (`vw_alumni_reporting`). Outreach lists exclude deceased alumni, national ID numbers are
+  never exported, and the alumni portal requirements I wrote restrict access to sensitive
+  fields by role and keep an audit log.
+
+## Project structure
 
 ```mermaid
 flowchart LR
@@ -34,7 +74,7 @@ flowchart LR
 | 5. Answer requests | [`05_work_requests/`](05_work_requests/) | 14 production queries – each file states the business question, approach, validation, output and the matching health-service task |
 | 6. Run a service | [`07_service_operations/`](07_service_operations/) | Smart Card / car sticker request tables, working-day turnaround, backlog, % within target, median/P90, feedback, and a preview-confirm-log Excel import (`MERGE`) |
 | Continuous learning | [`06_learning_log/`](06_learning_log/) | Deliberate T-SQL practice alongside daily work, with the lesson from each session recorded |
-| Reference | [`docs/`](docs/) | [Data model](docs/data_model.md), [data dictionary](docs/data_dictionary.md), [HSE / NHS skills mapping](docs/hse_nhs_skills_mapping.md) and the diagram code |
+| Reference | [`docs/`](docs/) | [Data model](docs/data_model.md), [data dictionary](docs/data_dictionary.md), [presenting to management](docs/presenting_to_management.md), [HSE / NHS skills mapping](docs/hse_nhs_skills_mapping.md) and the diagram code |
 
 ## Data model
 

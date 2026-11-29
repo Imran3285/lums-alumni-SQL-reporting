@@ -31,14 +31,14 @@ ORDER BY a.full_name;
 SELECT
     CASE
         WHEN a.full_name LIKE 'Fir%' AND a.full_name LIKE '% Las%' THEN 'Firstname Lastname'
-        WHEN (a.full_name LIKE '% Ali %' OR a.full_name LIKE 'Ali %')
-             AND a.full_name LIKE '% Kha%'                          THEN 'Muhammad Ali Khan'
+        WHEN (a.full_name LIKE '% Middle %' OR a.full_name LIKE 'Middle %')
+             AND a.full_name LIKE '% Sur%'                          THEN 'Example Middle Surname'
     END AS searched_for,
     a.roll_number, a.full_name, e.program, e.major, e.graduation_year
 FROM alumni AS a
 JOIN education AS e ON e.roll_number = a.roll_number
 WHERE (a.full_name LIKE 'Fir%' AND a.full_name LIKE '% Las%')
-   OR ((a.full_name LIKE '% Ali %' OR a.full_name LIKE 'Ali %') AND a.full_name LIKE '% Kha%')
+   OR ((a.full_name LIKE '% Middle %' OR a.full_name LIKE 'Middle %') AND a.full_name LIKE '% Sur%')
 ORDER BY searched_for, a.full_name;
 
 -- Step 3: show alumni with two degrees as one row per person

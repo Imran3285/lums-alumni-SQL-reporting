@@ -36,6 +36,8 @@ NHS Band 5/6 analysts). They ask for the same things again and again:
 | 12 | Canada WhatsApp group clean-up (6 Nov) | Phone numbers standardised, 3 sources compared, one action per person | Contact-data cleanse before SMS appointment reminders | `12_...sql` |
 | 13 | Alumni linked to France for the Ambassador's visit (27 Oct) | 4 kinds of link tested, the evidence shown on every row | Patients linked to a service through several sources | `13_...sql` |
 | 14 | Homecoming sponsorship priority list (Aug) | Points score (20–110) that anyone can check by hand | Risk stratification and prioritising a waiting list | `14_...sql` |
+| 15 | ABF–LUMS session invitation list (Oct) | Top 3,000 Lahore alumni ranked by seniority, cut into 200 / 500 / 3,000 tiers | Inviting the highest-priority patients first when clinic slots are limited | `15_...sql` |
+| 16 | NYC Gala guest validation (Nov) | Guests matched by email, then name + year, then unique name; ambiguous names flagged | Patient matching against the master patient index | `16_...sql` |
 | 01–07 | Earlier requests (senior alumni per batch, cohort lists, record linkage, UK healthcare alumni, city visits, QS awards) | See README | Cohort extracts, record linkage, segmentation | `01–07` |
 | S | Smart Card and car sticker service (daily) | Tables and KPIs: backlog, % within target, median and P90, reasons for holds, feedback | Waiting lists (NTPF), % within target, patient experience | `07_service_operations/` |
 

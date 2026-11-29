@@ -71,7 +71,7 @@ flowchart LR
 | 2. Build database | [`02_database_setup/`](02_database_setup/) | `CREATE TABLE` with primary/foreign keys, loading approach, reporting views, a parameterised stored procedure, lookup tables (industry → sector, calendar with working days) |
 | 3. Validate | [`03_data_validation/`](03_data_validation/) | Schema check, row counts and referential checks, completeness, duplicates, source conflicts |
 | 4. Analyse | [`04_analysis/`](04_analysis/) | KPI summary, year-on-year trends, running totals, age bands, top employers per school, healthcare alumni |
-| 5. Answer requests | [`05_work_requests/`](05_work_requests/) | 14 production queries – each file states the business question, approach, validation, output and the matching health-service task |
+| 5. Answer requests | [`05_work_requests/`](05_work_requests/) | 16 production queries – each file states the business question, approach, validation, output and the matching health-service task |
 | 6. Run a service | [`07_service_operations/`](07_service_operations/) | Smart Card / car sticker request tables, working-day turnaround, backlog, % within target, median/P90, feedback, and a preview-confirm-log Excel import (`MERGE`) |
 | Continuous learning | [`06_learning_log/`](06_learning_log/) | Deliberate T-SQL practice alongside daily work, with the lesson from each session recorded |
 | Reference | [`docs/`](docs/) | [Data model](docs/data_model.md), [data dictionary](docs/data_dictionary.md), [presenting to management](docs/presenting_to_management.md), [HSE / NHS skills mapping](docs/hse_nhs_skills_mapping.md) and the diagram code |
@@ -89,9 +89,9 @@ Four tables linked by `roll_number`:
 | `contact` | 22,794 | exactly one per person |
 | `employment` | 20,196 | zero or one per person → use `LEFT JOIN` for all alumni |
 
-## Data requests answered (14 queries)
+## Data requests answered (16 queries)
 
-Fourteen production queries, a sample of the everyday data requests I receive. Every output is
+Sixteen production queries, a sample of the everyday data requests I receive. Every output is
 validated before delivery: duplicates removed, deceased alumni excluded, totals reconciled and
 low-confidence matches flagged for review. Queries 05–07 were delivered on a single, ordinary day.
 
@@ -111,6 +111,8 @@ low-confidence matches flagged for review. Queries 05–07 were delivered on a s
 | [12](05_work_requests/12_whatsapp_number_cleanup.sql) | Clean up a country WhatsApp group: who to add, ask or remove | Phone normalisation, 3-source comparison, decision table | 95 responses → 5 actions + no action; nobody removed unconfirmed |
 | [13](05_work_requests/13_delegation_country_links.sql) | Alumni linked to France for an ambassador's visit | 4 link types tested with `EXISTS`, evidence column | 49 living in France, 6 studying or interning |
 | [14](05_work_requests/14_sponsorship_priority_scoring.sql) | Homecoming sponsorship: who to contact first and how | Transparent points score (20–110), contact method by priority, `NTILE` call lists | Score rule reproduces all 361 tracker rows |
+| [15](05_work_requests/15_abf_event_guest_list.sql) | ABF–LUMS Thought Leadership Session: alumni invitation list | Seniority levels from job titles, ranking by level and sector, tiers by rank | Top 3,000 Lahore alumni, top-500 and top-200 lists |
+| [16](05_work_requests/16_gala_guest_alumni_validation.sql) | LUMS at 40 Gala, New York: which guests are alumni? | Tiered record linkage (email → name + year → unique name), ambiguity flagged | Several rounds for a 500+ guest event; 3 not found flagged |
 
 ## Selected findings
 - **Job data completeness** varies by program: only 3.5% of MBA alumni have no job record, versus about 25% of MSc and PhD alumni – a clear target for the next data-update campaign.

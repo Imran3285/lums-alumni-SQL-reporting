@@ -28,12 +28,13 @@ flowchart LR
 | Step | Folder | What's inside |
 |---|---|---|
 | 1. Prepare data | [`01_data_preparation/`](01_data_preparation/) | How 4 sources were merged on Campus ID, cleaned and standardised, and how gaps were filled from LinkedIn without overwriting data |
-| 2. Build database | [`02_database_setup/`](02_database_setup/) | `CREATE TABLE` with primary/foreign keys, loading approach, reporting views, a parameterised stored procedure |
+| 2. Build database | [`02_database_setup/`](02_database_setup/) | `CREATE TABLE` with primary/foreign keys, loading approach, reporting views, a parameterised stored procedure, lookup tables (industry → sector, calendar with working days) |
 | 3. Validate | [`03_data_validation/`](03_data_validation/) | Schema check, row counts and referential checks, completeness, duplicates, source conflicts |
 | 4. Analyse | [`04_analysis/`](04_analysis/) | KPI summary, year-on-year trends, running totals, age bands, top employers per school, healthcare alumni |
-| 5. Answer requests | [`05_work_requests/`](05_work_requests/) | 7 production queries – each file states the business question, approach, validation and output |
+| 5. Answer requests | [`05_work_requests/`](05_work_requests/) | 14 production queries – each file states the business question, approach, validation, output and the matching health-service task |
+| 6. Run a service | [`07_service_operations/`](07_service_operations/) | Smart Card / car sticker request tables, working-day turnaround, backlog, % within target, median/P90, feedback, and a preview-confirm-log Excel import (`MERGE`) |
 | Continuous learning | [`06_learning_log/`](06_learning_log/) | Deliberate T-SQL practice alongside daily work, with the lesson from each session recorded |
-| Reference | [`docs/`](docs/) | [Data model](docs/data_model.md), [data dictionary](docs/data_dictionary.md) and the diagram code |
+| Reference | [`docs/`](docs/) | [Data model](docs/data_model.md), [data dictionary](docs/data_dictionary.md), [HSE / NHS skills mapping](docs/hse_nhs_skills_mapping.md) and the diagram code |
 
 ## Data model
 
@@ -48,9 +49,9 @@ Four tables linked by `roll_number`:
 | `contact` | 22,794 | exactly one per person |
 | `employment` | 20,196 | zero or one per person → use `LEFT JOIN` for all alumni |
 
-## Data requests answered (7 queries)
+## Data requests answered (14 queries)
 
-Seven production queries, a sample of the everyday data requests I receive. Every output is
+Fourteen production queries, a sample of the everyday data requests I receive. Every output is
 validated before delivery: duplicates removed, deceased alumni excluded, totals reconciled and
 low-confidence matches flagged for review. Queries 05–07 were delivered on a single, ordinary day.
 
@@ -63,6 +64,13 @@ low-confidence matches flagged for review. Queries 05–07 were delivered on a s
 | [05](05_work_requests/05_city_visit_alumni_list.sql) | Geo-segment alumni in Sialkot and Faisalabad for a team visit | Location matching across four fields, with a confidence label per record | 567 alumni; 221 with a high-confidence current location |
 | [06](05_work_requests/06_match_external_list_roll_or_name.sql) | Enrich 163 scholarship recipients with employment and higher-education data | Record linkage: ID first, then a unique-name fallback (`OUTER APPLY`) | 148 of 163 matched (140 by ID, 8 by name, flagged) |
 | [07](05_work_requests/07_award_winners_for_qs_rankings.sql) | Compile Alumni Achievement Award winners for the QS Rankings submission | External list matched on name and cohort year, returned in the requester's schema | 64 of 66 winners matched |
+| [08](05_work_requests/08_alumni_counts_school_country.sql) | Alumni counts by school and current country for the Head of Alumni Relations | Standardised country text, top 10 + "Other (n)" fold, reconciled total | 22,794 alumni; 11,065 in Pakistan, 2,612 in the US |
+| [09](05_work_requests/09_country_analytics_study.sql) | Analytical study of alumni in the US (and Canada) – country vs top 5 metros | One row per person, logged exclusions, sector lookup, `CROSS APPLY` pivot | 2,916 rows → 2,878 people → 244 excluded → 2,634 counted |
+| [10](05_work_requests/10_direct_phd_pathway.sql) | LUMS @ 40: alumni who went straight from a LUMS bachelor's to a PhD | Written definition, year parsing from text, exclusion reasons, `ROW_NUMBER` per cohort and gender | 8 selected, 8 reserves, 3 excluded with reasons |
+| [11](05_work_requests/11_testimonial_fact_verification.sql) | Fact-check 40 gala testimonial slides against the database | Field-by-field comparison, one status per slide, `CONCAT_WS` action message | 10 correction needed, 10 confirm, 20 verified |
+| [12](05_work_requests/12_whatsapp_number_cleanup.sql) | Clean up a country WhatsApp group: who to add, ask or remove | Phone normalisation, 3-source comparison, decision table | 95 responses → 5 actions + no action; nobody removed unconfirmed |
+| [13](05_work_requests/13_delegation_country_links.sql) | Alumni linked to France for an ambassador's visit | 4 link types tested with `EXISTS`, evidence column | 49 living in France, 6 studying or interning |
+| [14](05_work_requests/14_sponsorship_priority_scoring.sql) | Homecoming sponsorship: who to contact first and how | Transparent points score (20–110), contact method by priority, `NTILE` call lists | Score rule reproduces all 361 tracker rows |
 
 ## Selected findings
 - **Job data completeness** varies by program: only 3.5% of MBA alumni have no job record, versus about 25% of MSc and PhD alumni – a clear target for the next data-update campaign.
@@ -76,9 +84,11 @@ low-confidence matches flagged for review. Queries 05–07 were delivered on a s
 - Exclude deceased alumni from all outreach lists; never export national ID numbers.
 
 ## Skills
-`JOIN` (INNER / LEFT / anti-join) · `GROUP BY` / `HAVING` · `CASE` · `COALESCE` · `LIKE` patterns ·
-CTEs · window functions (`ROW_NUMBER`, `DENSE_RANK`, `LAG`, running totals) · `OUTER APPLY` · date functions ·
-views · stored procedures · `INFORMATION_SCHEMA` · data validation · data cleaning · GDPR-conscious reporting
+`JOIN` (INNER / LEFT / FULL / anti-join) · `GROUP BY` / `HAVING` · `CASE` · `COALESCE` / `NULLIF` · `LIKE` patterns ·
+CTEs · window functions (`ROW_NUMBER`, `DENSE_RANK`, `NTILE`, `LAG`, `LEAD`, `PERCENTILE_CONT`, running totals) ·
+`CROSS APPLY` / `OUTER APPLY` · `MERGE` with `OUTPUT` · transactions with `TRY...CATCH` · calendar table and working days ·
+constraints and computed columns · views · stored procedures · temp tables · text parsing (`PATINDEX`, `TRANSLATE`, `PARSENAME`) ·
+data validation · data cleaning · GDPR-conscious reporting
 
 **Tools:** Azure SQL Database (T-SQL) · Excel · CRM · Power BI · Python · Git / GitHub
 
@@ -91,3 +101,10 @@ I started learning SQL in June 2026 and keep building on it alongside the day-to
 | Aug–Sep 2026 | [Session 2 – GROUP BY](06_learning_log/session2_group_by.sql) | GROUP BY, HAVING, TOP vs LIMIT |
 | Sep–Oct 2026 | [Session 3 – JOINs](06_learning_log/session3_joins.sql) | INNER vs LEFT JOIN, anti-join, NOT EXISTS, 3-table joins |
 | Oct–Nov 2026 | [Session 4 – JOIN + CASE](06_learning_log/session4_joins_and_case.sql) | CASE labels, CTEs, SUM(CASE) pivots |
+| Nov 2026 | [Session 5 – interview drill](06_learning_log/session5_interview_practice.sql) | 12 of my requests retold as HSE/NHS questions: anti-join, LAG, calendar table, % within target, percentiles, GDPR-safe view |
+
+## Why this maps to health-service analytics
+Each request file ends with a **HEALTH** note naming the equivalent HSE / NHS task
+(waiting lists, % within target, record linkage, audit of a return, contact-data
+cleanse, risk stratification). The full mapping to job requirements and the six
+HSE competencies is in [docs/hse_nhs_skills_mapping.md](docs/hse_nhs_skills_mapping.md).

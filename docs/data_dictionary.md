@@ -48,6 +48,17 @@ All tables are in schema `dbo`. `roll_number` links every table.
 | permanent_address / _city / _state / _country | NVARCHAR | |
 | linkedin_url, linkedin_first_name, linkedin_last_name, linkedin_location | NVARCHAR | |
 
+## Lookup and service tables (added Nov 2026)
+| Table | Grain | Notes |
+|---|---|---|
+| industry_sector_map | one row per LinkedIn industry | 104 industries → 12 sectors; anything unmapped reports as *Not specified* |
+| dim_date | one row per day, 2025–2027 | `is_working_day` = 0 for weekends and public holidays |
+| service_request | one row per Smart Card / renewal / car sticker request | **practice data is synthetic**; clock start = `complete_at`, clock stop = `closed_at` |
+| service_status_history | one row per status change | for time-in-stage analysis |
+| service_feedback | one row per survey response | rating 1–5 |
+| education (extra columns) | – | `linkedin_school_date_range`, `linkedin_prev_school_*` – loaded from the master sheet for request 10 |
+| stg_* tables | staging | created by requests 11, 12 and the Excel import; safe to drop |
+
 ## Things to know when querying
 - `employment` has fewer rows – use **LEFT JOIN** when you need *all* alumni.
 - `country <> 'Pakistan'` excludes NULL countries – use `residence` or handle NULLs explicitly.

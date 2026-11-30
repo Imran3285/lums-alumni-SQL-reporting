@@ -38,6 +38,12 @@ NHS Band 5/6 analysts). They ask for the same things again and again:
 | 14 | Homecoming sponsorship priority list (Aug) | Points score (20–110) that anyone can check by hand | Risk stratification and prioritising a waiting list | `14_...sql` |
 | 15 | ABF–LUMS session invitation list (Oct) | Top 3,000 Lahore alumni ranked by seniority, cut into 200 / 500 / 3,000 tiers | Inviting the highest-priority patients first when clinic slots are limited | `15_...sql` |
 | 16 | NYC Gala guest validation (Nov) | Guests matched by email, then name + year, then unique name; ambiguous names flagged | Patient matching against the master patient index | `16_...sql` |
+| 17 | Top alumni by discipline (19–21 Aug) | Ranked per major with one seniority rule; people without job data reported, not dropped | Ranking sites or clinicians within each specialty | `17_...sql` |
+| 18 | MS programme placement (Aug) | Employer names cleaned; placement rate given on two denominators | Destination-on-discharge / workforce outcome reporting | `18_...sql` |
+| 19 | Four-country outreach list (4 Aug) | Four location fields combined, strongest evidence kept, confidence label | Building a cohort when address data is incomplete | `19_...sql` |
+| 20 | Database health check (30 Jul) | Completeness per field and per cohort; caveat on self-reported data | Data-quality assessment before a dataset is used | `20_...sql` |
+| 21 | Missing job information extract (26 Oct) | Exact missing fields listed per person; overlaps checked | Data-quality feedback lists to source-system owners | `21_...sql` |
+| 22 | High-value and mentor lists (30 Jul) | Career stage classified; broad pool narrowed with an agreed rule | Building a register, then shortlisting by criteria | `22_...sql` |
 | 01–07 | Earlier requests (senior alumni per batch, cohort lists, record linkage, UK healthcare alumni, city visits, QS awards) | See README | Cohort extracts, record linkage, segmentation | `01–07` |
 | S | Smart Card and car sticker service (daily) | Tables and KPIs: backlog, % within target, median and P90, reasons for holds, feedback | Waiting lists (NTPF), % within target, patient experience | `07_service_operations/` |
 

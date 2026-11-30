@@ -88,7 +88,7 @@ flowchart LR
 | 2. Build database | [`02_database_setup/`](02_database_setup/) | `CREATE TABLE` with primary/foreign keys, a Python generator that turns the master file into Azure SQL `INSERT` batches, reporting views, a parameterised stored procedure, lookup tables (industry → sector, calendar with working days) |
 | 3. Validate | [`03_data_validation/`](03_data_validation/) | Schema check, row counts and referential checks, completeness, duplicates, source conflicts |
 | 4. Analyse | [`04_analysis/`](04_analysis/) | KPI summary, year-on-year trends, running totals, age bands, top employers per school, healthcare alumni |
-| 5. Answer requests | [`05_work_requests/`](05_work_requests/) | 16 featured queries from 100+ requests ([catalogue](docs/request_catalogue.md)) – each file states the business question, approach, validation, output and the matching health-service task |
+| 5. Answer requests | [`05_work_requests/`](05_work_requests/) | 22 featured queries from 100+ requests ([catalogue](docs/request_catalogue.md)) – each file states the business question, approach, validation, output and the matching health-service task |
 | 6. Run a service | [`07_service_operations/`](07_service_operations/) | Smart Card / car sticker request tables, working-day turnaround, backlog, % within target, median/P90, feedback, and a preview-confirm-log Excel import (`MERGE`) |
 | 7. Standardise & QA deliverables | [`08_data_standards/`](08_data_standards/) | Placeholder-to-NULL, E.164 phones, program code map, dual-degree split, pre-send QA scorecard, delivery log, README-tab text, ID-free print queue |
 | Continuous learning | [`06_learning_log/`](06_learning_log/) | Deliberate T-SQL practice alongside daily work, with the lesson from each session recorded |
@@ -107,11 +107,11 @@ Four tables linked by `roll_number`:
 | `contact` | 22,794 | exactly one per person |
 | `employment` | 20,196 | zero or one per person → use `LEFT JOIN` for all alumni |
 
-## Data requests: 100+ handled, 16 featured
+## Data requests: 100+ handled, 22 featured
 
 Between July and November 2026 I handled **100+ data requests** (about 195 emails with a
 data file attached) for 10+ departments. The full list, grouped by type, is in the
-[request catalogue](docs/request_catalogue.md). The 16 queries below are the ones that best
+[request catalogue](docs/request_catalogue.md). The 22 queries below are the ones that best
 show the range: segmentation, record linkage, analytics, verification and scoring. Every output is
 validated before delivery: duplicates removed, deceased alumni excluded, totals reconciled and
 low-confidence matches flagged for review. Queries 05–07 were delivered on a single, ordinary day.
@@ -134,6 +134,12 @@ low-confidence matches flagged for review. Queries 05–07 were delivered on a s
 | [14](05_work_requests/14_sponsorship_priority_scoring.sql) | Homecoming sponsorship: who to contact first and how | Transparent points score (20–110), contact method by priority, `NTILE` call lists | Score rule reproduces all 361 tracker rows |
 | [15](05_work_requests/15_abf_event_guest_list.sql) | ABF–LUMS Thought Leadership Session: alumni invitation list | Seniority levels from job titles, ranking by level and sector, tiers by rank | Top 3,000 Lahore alumni, top-500 and top-200 lists |
 | [16](05_work_requests/16_gala_guest_alumni_validation.sql) | LUMS at 40 Gala, New York: which guests are alumni? | Tiered record linkage (email → name + year → unique name), ambiguity flagged | Several rounds for a 500+ guest event; 3 not found flagged |
+| [17](05_work_requests/17_top_alumni_by_major.sql) | Top alumni by discipline (Computer Science, Biology, Electrical Engineering) for a school | Majors as a parameter table, 5-level seniority rule, `ROW_NUMBER` per major, gaps reported | Ranked lists for 3 disciplines in 3 days |
+| [18](05_work_requests/18_programme_placement_report.sql) | Which organisations employ our MS graduates? (MS SCRM, MS HMI and others) | Employer-name cleaning, `STRING_AGG` of cohorts, placement rate on two denominators, `GROUPING SETS` | Organisation lists for 3 programme requests |
+| [19](05_work_requests/19_multi_country_outreach.sql) | Alumni in Kenya, Bangladesh, Sri Lanka and Azerbaijan for international outreach | Country aliases and city names, 4-field evidence via `CROSS APPLY (VALUES …)`, strongest evidence wins | One file, confidence label per person |
+| [20](05_work_requests/20_database_health_check.sql) | How healthy is the alumni database? | Completeness score over 5 key fields, fill rate per field, enrichment target by decade (`ROLLUP`) | 87.7 % average completeness; 1,680 records missing 3+ key fields |
+| [21](05_work_requests/21_missing_job_info_extract.sql) | Alumni with LinkedIn but no job details, for an update drive | `CONCAT_WS` "Missing Fields" column, overlap check with `EXCEPT`, three sheets | 2,686 / 759 / 2,519 missing industry / title / company, out of 18,934 |
+| [22](05_work_requests/22_high_value_and_mentor_pools.sql) | High-value alumni and a mentor pool for engagement planning | Career-stage classification, tenure filter, funnel to a workable shortlist | 3,620 high-value; 10,310 mentor pool with a Manager+ narrowing |
 
 ## Selected findings
 - **Job data completeness** varies by program: only 3.5% of MBA alumni have no job record, versus about 25% of MSc and PhD alumni – a clear target for the next data-update campaign.

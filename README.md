@@ -25,8 +25,8 @@ As Associate, Alumni Relations at the LUMS Office of Advancement, I handle the t
   targets and an alumni portal requirements document for IST. See
   [how I present findings](docs/presenting_to_management.md).
 
-Between July and November 2026 I sent about **590 work emails in 88 working days**. Most of
-them answered data requests or alumni service questions. This repository shows that work as
+Between July and November 2026 I sent about **590 work emails in 88 working days** and handled
+**100+ data requests**. Most emails answered data requests or alumni service questions. This repository shows that work as
 SQL on a practice set of **22,794 records**.
 
 ## Work experience highlights
@@ -85,10 +85,10 @@ flowchart LR
 | Step | Folder | What's inside |
 |---|---|---|
 | 1. Prepare data | [`01_data_preparation/`](01_data_preparation/) | How 4 sources were merged on Campus ID, cleaned and standardised, and how gaps were filled from LinkedIn without overwriting data |
-| 2. Build database | [`02_database_setup/`](02_database_setup/) | `CREATE TABLE` with primary/foreign keys, loading approach, reporting views, a parameterised stored procedure, lookup tables (industry → sector, calendar with working days) |
+| 2. Build database | [`02_database_setup/`](02_database_setup/) | `CREATE TABLE` with primary/foreign keys, a Python generator that turns the master file into Azure SQL `INSERT` batches, reporting views, a parameterised stored procedure, lookup tables (industry → sector, calendar with working days) |
 | 3. Validate | [`03_data_validation/`](03_data_validation/) | Schema check, row counts and referential checks, completeness, duplicates, source conflicts |
 | 4. Analyse | [`04_analysis/`](04_analysis/) | KPI summary, year-on-year trends, running totals, age bands, top employers per school, healthcare alumni |
-| 5. Answer requests | [`05_work_requests/`](05_work_requests/) | 16 production queries – each file states the business question, approach, validation, output and the matching health-service task |
+| 5. Answer requests | [`05_work_requests/`](05_work_requests/) | 16 featured queries from 100+ requests ([catalogue](docs/request_catalogue.md)) – each file states the business question, approach, validation, output and the matching health-service task |
 | 6. Run a service | [`07_service_operations/`](07_service_operations/) | Smart Card / car sticker request tables, working-day turnaround, backlog, % within target, median/P90, feedback, and a preview-confirm-log Excel import (`MERGE`) |
 | 7. Standardise & QA deliverables | [`08_data_standards/`](08_data_standards/) | Placeholder-to-NULL, E.164 phones, program code map, dual-degree split, pre-send QA scorecard, delivery log, README-tab text, ID-free print queue |
 | Continuous learning | [`06_learning_log/`](06_learning_log/) | Deliberate T-SQL practice alongside daily work, with the lesson from each session recorded |
@@ -107,9 +107,12 @@ Four tables linked by `roll_number`:
 | `contact` | 22,794 | exactly one per person |
 | `employment` | 20,196 | zero or one per person → use `LEFT JOIN` for all alumni |
 
-## Data requests answered (16 queries)
+## Data requests: 100+ handled, 16 featured
 
-Sixteen production queries, a sample of the everyday data requests I receive. Every output is
+Between July and November 2026 I handled **100+ data requests** (about 195 emails with a
+data file attached) for 10+ departments. The full list, grouped by type, is in the
+[request catalogue](docs/request_catalogue.md). The 16 queries below are the ones that best
+show the range: segmentation, record linkage, analytics, verification and scoring. Every output is
 validated before delivery: duplicates removed, deceased alumni excluded, totals reconciled and
 low-confidence matches flagged for review. Queries 05–07 were delivered on a single, ordinary day.
 

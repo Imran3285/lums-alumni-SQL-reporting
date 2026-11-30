@@ -29,6 +29,23 @@ Between July and November 2026 I sent about **590 work emails in 88 working days
 them answered data requests or alumni service questions. This repository shows that work as
 SQL on a practice set of **22,794 records**.
 
+## Work experience highlights
+
+| Area | What I delivered |
+|---|---|
+| **Data management** | Own the alumni master behind a community of 44,000+ alumni (22,795 records in the working extract, 18,934 with LinkedIn). Matched external lists to the master by roll number, then name and year, with every match tier and doubt recorded for the requester. |
+| **Analytics** | Country and city studies (USA, Canada, UK, tri-state), sector and seniority rollups, a database health check (87.7 % profile completeness; 1,680 records missing 3+ key fields flagged for enrichment). |
+| **Reporting** | Analytics workbooks with summary, breakdown and reconciliation tabs; verification sheets with status and action columns; profile packs in Word for VC delegations. |
+| **Segmentation & targeting** | High-value list (3,620 senior alumni), mentor pool (10,310), sponsorship prospects split by company, priority scoring on a 361-row tracker. |
+| **Data quality** | Missing-data extracts (2,686 missing industry, 2,519 missing company, 759 missing title) so the team could fix the gaps at source. |
+| **Requirements & systems** | Wrote the LUMS Connect alumni portal Requirements Specification v2.1 for IST (data upload, profiles, services, reporting). |
+| **Stakeholders** | VC Office, Development, Planning (QS Rankings), Communications, IST, academic schools; findings presented to the Head of Alumni Relations and the Director of Advancement. |
+
+I also reviewed my own Excel, CSV and Word deliverables and wrote a delivery standard
+(README tab, fixed column order, E.164 phones, one program code list, QA before send,
+no national IDs in email). See [data deliverables review](docs/data_deliverables_review.md)
+and the SQL in [`08_data_standards/`](08_data_standards/).
+
 ## Request-to-answer workflow
 
 ```mermaid
@@ -73,8 +90,9 @@ flowchart LR
 | 4. Analyse | [`04_analysis/`](04_analysis/) | KPI summary, year-on-year trends, running totals, age bands, top employers per school, healthcare alumni |
 | 5. Answer requests | [`05_work_requests/`](05_work_requests/) | 16 production queries – each file states the business question, approach, validation, output and the matching health-service task |
 | 6. Run a service | [`07_service_operations/`](07_service_operations/) | Smart Card / car sticker request tables, working-day turnaround, backlog, % within target, median/P90, feedback, and a preview-confirm-log Excel import (`MERGE`) |
+| 7. Standardise & QA deliverables | [`08_data_standards/`](08_data_standards/) | Placeholder-to-NULL, E.164 phones, program code map, dual-degree split, pre-send QA scorecard, delivery log, README-tab text, ID-free print queue |
 | Continuous learning | [`06_learning_log/`](06_learning_log/) | Deliberate T-SQL practice alongside daily work, with the lesson from each session recorded |
-| Reference | [`docs/`](docs/) | [Data model](docs/data_model.md), [data dictionary](docs/data_dictionary.md), [presenting to management](docs/presenting_to_management.md), [HSE / NHS skills mapping](docs/hse_nhs_skills_mapping.md) and the diagram code |
+| Reference | [`docs/`](docs/) | [Data model](docs/data_model.md), [data dictionary](docs/data_dictionary.md), [presenting to management](docs/presenting_to_management.md), [data deliverables review](docs/data_deliverables_review.md), [HSE / NHS skills mapping](docs/hse_nhs_skills_mapping.md) and the diagram code |
 
 ## Data model
 
@@ -124,6 +142,7 @@ low-confidence matches flagged for review. Queries 05–07 were delivered on a s
 - Reconcile totals and state exclusions (e.g. *"excludes 5 undeclared programs and 1,323 records with no gender"*).
 - Never overwrite existing data when filling gaps; keep a change log.
 - Exclude deceased alumni from all outreach lists; never export national ID numbers.
+- Run the same pre-send QA on every list: duplicates, deceased, phone/email validity, fill rate, counts that match the email.
 
 ## Skills
 `JOIN` (INNER / LEFT / FULL / anti-join) · `GROUP BY` / `HAVING` · `CASE` · `COALESCE` / `NULLIF` · `LIKE` patterns ·
